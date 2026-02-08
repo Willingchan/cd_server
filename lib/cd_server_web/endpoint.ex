@@ -11,6 +11,14 @@ defmodule CdServerWeb.Endpoint do
     same_site: "Lax"
   ]
 
+  # 1. 这是你自己写的 Channel 用的入口（手动添加这行）
+  socket "/socket", CdServerWeb.UserSocket,
+    websocket: [
+      # 如果你是跨域连接（React），务必加上 check_origin
+      check_origin: false
+    ],
+    longpoll: false
+
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]

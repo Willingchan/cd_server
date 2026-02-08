@@ -7,6 +7,9 @@ defmodule CdServer.Application do
 
   @impl true
   def start(_type, _args) do
+    # 从配置文件中读取 mongo 配置
+    mongo_config = Application.get_env(:cd_server, :mongodb)
+
     children = [
       CdServerWeb.Telemetry,
       CdServer.Repo,
@@ -14,7 +17,9 @@ defmodule CdServer.Application do
       {Phoenix.PubSub, name: CdServer.PubSub},
       # Start a worker by calling: CdServer.Worker.start_link(arg)
       # {CdServer.Worker, arg},
-      # Start to serve requests, typically the last entry
+      # Start to serve requests, typically the last entry# 启动 MongoDB 进程
+      {Mongo, [name: :mongo] ++ mongo_config},
+      {Finch, name: CdServer.Finch},
       CdServerWeb.Endpoint
     ]
 

@@ -90,3 +90,9 @@ config :phoenix_live_view,
 
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false
+
+# MongoDB 配置 (新添加)
+# 注意：我们这里定义的 atom 名 :mongo_config 只是为了方便读取
+config :cd_server, :mongodb,
+  url: "mongodb://root:password123@localhost:27017/mongo_cd?authSource=admin",
+  pool_size: 10
